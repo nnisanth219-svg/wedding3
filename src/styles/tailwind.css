@@ -1,0 +1,249 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Work+Sans:wght@300;400;500;600&display=swap');
+
+:root {
+  --indigo: #3730A3;
+  --indigo-deep: #1E1B4B;
+  --indigo-mid: #4338CA;
+  --indigo-light: #6366F1;
+  --coral: #F43F5E;
+  --coral-light: #FB7185;
+  --coral-soft: #FDA4AF;
+  --coral-dim: #E11D48;
+  --charcoal: #1F2937;
+  --charcoal-mid: #374151;
+  --charcoal-light: #4B5563;
+  --charcoal-soft: #6B7280;
+  --cream: #FAFAF9;
+  --cream-dim: #F5F5F4;
+  --cream-deep: #E7E5E4;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Work Sans', sans-serif;
+  background-color: var(--cream);
+  color: var(--charcoal);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.font-serif-display {
+  font-family: 'Cormorant Garamond', serif;
+}
+
+/* Noise texture overlay */
+.grain-overlay {
+  position: absolute;
+  inset: 0;
+  opacity: 0.03;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  z-index: 5;
+}
+
+/* Scroll animations */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal-delay-1 { transition-delay: 100ms; }
+.reveal-delay-2 { transition-delay: 200ms; }
+.reveal-delay-3 { transition-delay: 320ms; }
+.reveal-delay-4 { transition-delay: 440ms; }
+.reveal-delay-5 { transition-delay: 560ms; }
+
+/* Gradient button */
+@keyframes shimmer-coral {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+.shimmer-btn {
+  background: linear-gradient(90deg, var(--coral) 0%, var(--coral-light) 40%, #ffe4e6 50%, var(--coral-light) 60%, var(--coral) 100%);
+  background-size: 200% auto;
+  animation: shimmer-coral 3s linear infinite;
+}
+
+/* Marquee */
+@keyframes marquee-scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.marquee-track {
+  animation: marquee-scroll 32s linear infinite;
+}
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* Headline animations */
+@keyframes coral-fade-up {
+  from { opacity: 0; transform: translateY(16px); letter-spacing: 0.12em; }
+  to { opacity: 1; transform: translateY(0); letter-spacing: -0.01em; }
+}
+.headline-materialise {
+  animation: coral-fade-up 1.4s cubic-bezier(0.16, 1, 0.3, 1) 5.5s both;
+}
+.sub-materialise {
+  animation: coral-fade-up 1.2s cubic-bezier(0.16, 1, 0.3, 1) 6.8s both;
+}
+.cta-materialise {
+  animation: coral-fade-up 1s cubic-bezier(0.16, 1, 0.3, 1) 7.6s both;
+}
+
+/* Masonry card hover */
+.masonry-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1.25rem;
+  cursor: pointer;
+}
+.masonry-card img {
+  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1), filter 0.8s ease;
+  filter: saturate(0.85) brightness(0.95);
+}
+.masonry-card:hover img {
+  transform: scale(1.06);
+  filter: saturate(1.1) brightness(1.02);
+}
+.masonry-card .card-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(30,27,75,0.75) 0%, transparent 55%);
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  z-index: 10;
+}
+.masonry-card:hover .card-overlay {
+  opacity: 1;
+}
+.masonry-card .card-label {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 1.5rem;
+  transform: translateY(8px);
+  opacity: 0;
+  transition: opacity 0.4s ease, transform 0.4s ease;
+  z-index: 20;
+}
+.masonry-card:hover .card-label {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Sticky CTA bar */
+.sticky-cta {
+  transform: translateY(-100%);
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.sticky-cta.visible {
+  transform: translateY(0);
+}
+
+/* Modal */
+.modal-backdrop {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+.modal-backdrop.open {
+  opacity: 1;
+  pointer-events: all;
+}
+.modal-panel {
+  transform: scale(0.94) translateY(20px);
+  opacity: 0;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s ease;
+}
+.modal-backdrop.open .modal-panel {
+  transform: scale(1) translateY(0);
+  opacity: 1;
+}
+
+/* Custom range slider */
+input[type='range'].coral-slider {
+  -webkit-appearance: none;
+  width: 100%;
+  height: 3px;
+  background: var(--cream-deep);
+  border-radius: 2px;
+  outline: none;
+}
+input[type='range'].coral-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--coral);
+  cursor: pointer;
+  box-shadow: 0 0 0 3px rgba(244,63,94,0.2);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--cream); }
+::-webkit-scrollbar-thumb { background: var(--cream-deep); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--coral-dim); }
+
+/* Bento card */
+.bento-card {
+  border-radius: 1.5rem;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Section tag pill */
+.tag-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 1rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(244,63,94,0.25);
+  background: rgba(244,63,94,0.06);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--coral-dim);
+  font-weight: 500;
+}
+
+/* Dawn row tint - cool tones */
+.dawn-card img { filter: saturate(0.65) brightness(1.02) hue-rotate(-5deg); }
+.dawn-card:hover img { filter: saturate(0.9) brightness(1.04) hue-rotate(-2deg); }
+
+/* Afternoon row tint - natural */
+.afternoon-card img { filter: saturate(0.85) brightness(1.0); }
+.afternoon-card:hover img { filter: saturate(1.0) brightness(1.02); }
+
+/* Evening row tint - warm tones */
+.evening-card img { filter: saturate(0.9) brightness(0.92) hue-rotate(5deg); }
+.evening-card:hover img { filter: saturate(1.05) brightness(0.96) hue-rotate(3deg); }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal, .headline-materialise, .sub-materialise, .cta-materialise {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+  .marquee-track { animation: none; }
+}
